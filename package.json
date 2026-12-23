@@ -1,27 +1,58 @@
 {
   "name": "ymp3d",
-  "version": "1.0.5",
+  "version": "2.0.0",
   "repository": {
     "type": "git",
     "url": "git://github.com/d1zz7/ymp3d.git"
   },
   "description": "YouTube mp3 downloader",
-  "main": "index.js",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
-    "test": "node example.js"
+    "build": "tsdown",
+    "typecheck": "tsc",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test"
   },
   "keywords": [
     "mp3",
     "youtube",
     "youtube-mp3"
   ],
-  "author": "d1zz7 <muhametov.tahir@yandex.kz",
+  "author": "d1zz7 <muhametov.tahir@yandex.kz>",
   "license": "MIT",
   "dependencies": {
-    "@ffmpeg-installer/ffmpeg": "^1.1.0",
-    "fluent-ffmpeg": "^2.1.2",
-    "https-proxy-agent": "^5.0.1",
-    "sanitize-filename": "^1.6.3",
-    "ytdl-core": "4.10.0"
+    "@distube/ytdl-core": "^5.2.3",
+    "ffmpeg-static": "^5.3.0",
+    "p-limit": "^7.3.3",
+    "sanitize-filename": "^1.6.5",
+    "undici": "^8.14.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsdown": "^0.23.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
